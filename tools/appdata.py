@@ -9,7 +9,7 @@ ordered = render.prep()
 block_of = {id(q): (0 if q['n']<=53 else 1 if q['n']<=107 else 2) for q in ordered}
 from flashcards import CARDS
 
-APP = ROOT / "app"
+APP = ROOT
 (APP / "img").mkdir(parents=True, exist_ok=True)
 for f in (ROOT / "diagrams").glob("*.svg"):
     (APP / "img" / f.name).write_text(f.read_text())
