@@ -1,0 +1,157 @@
+/* ===== CCNA Cybersecurity (200-201) Study Series — design system ===== */
+:root{
+  --navy:#0B1F3A; --navy2:#13325B; --ink:#1B2433; --mint:#3CCFA0; --mint-d:#1F9E78;
+  --mint-l:#E6F8F1; --mist:#F3F6FA; --rule:#D5DEE9; --warn:#C8553D; --warn-l:#FBEDEA;
+  --gold:#C99A2E; --gold-l:#FBF4E3; --blue-l:#EAF1FB;
+}
+@page{
+  size: letter; margin: 0.85in 0.8in 0.85in 0.8in;
+  @top-left{width:46%; content: string(booktitle); font: 600 7.5pt "Inter"; color:#6B7A90; letter-spacing:.06em; text-transform:uppercase;}
+  @top-right{width:54%; text-align:right; content: string(chaptitle); font: 600 7.5pt "Inter"; color:#6B7A90; letter-spacing:.04em;}
+  @bottom-left{content: "200-201 CCNACBR v1.2 · Independent study guide"; font: 7pt "Inter"; color:#8A97A8;}
+  @bottom-right{content: counter(page); font: 700 8.5pt "Inter"; color: var(--navy);}
+}
+@page cover{ margin:0; @top-left{content:none} @top-right{content:none} @bottom-left{content:none} @bottom-right{content:none} @top-center{content:none;border:none}}
+@page divider{ margin:0; @top-left{content:none} @top-right{content:none} @bottom-left{content:none} @bottom-right{content:none} @top-center{content:none;border:none}}
+@page front{ @top-right{content:none} @top-center{content:none;border:none} @bottom-right{content: counter(page, lower-roman); font:700 8.5pt "Inter"; color:var(--navy);} }
+
+html{font-family:"Source Sans 3","Inter",sans-serif; font-size:10.4pt; line-height:1.48; color:var(--ink);}
+body{margin:0}
+.booktitle{string-set: booktitle content(); display:block; height:0; overflow:hidden; font-size:0; line-height:0; margin:0}
+.rh{string-set: chaptitle content(); display:block; height:0; overflow:hidden; font-size:0; line-height:0; margin:0}
+h1,h2,h3,h4{font-family:"Inter",sans-serif; color:var(--navy); line-height:1.2; page-break-after:avoid; break-after:avoid;}
+h1{font-size:23pt; font-weight:800; margin:0 0 .3em; letter-spacing:-.01em;}
+h1.chapter{break-before:page; padding-top:.2in;}
+h1 .chnum{display:block; font-size:9pt; font-weight:700; color:var(--mint-d); letter-spacing:.18em; text-transform:uppercase; margin-bottom:.35em;}
+h2{font-size:14.5pt; font-weight:750; margin:1.35em 0 .45em; padding-bottom:.18em; border-bottom:1.6pt solid var(--mint);}
+h3{font-size:11.6pt; font-weight:700; margin:1.1em 0 .35em; color:var(--navy2);}
+h4{font-size:10.4pt; font-weight:700; margin:.9em 0 .25em; color:var(--navy2);}
+li,td{overflow-wrap:anywhere;}
+p{overflow-wrap:break-word; margin:.42em 0 .55em; text-align:left; orphans:3; widows:3; hyphens:auto;}
+a{color:var(--navy2); text-decoration:none;}
+strong{color:var(--navy); font-weight:700;}
+.term, em.term{font-style:normal; font-weight:700; color:var(--mint-d);}
+ul,ol{margin:.35em 0 .6em; padding-left:1.35em;}
+li{margin:.12em 0;}
+li::marker{color:var(--mint-d);}
+hr{border:none; border-top:.6pt solid var(--rule); margin:1em 0;}
+
+/* code */
+code{font-family:"DejaVu Sans Mono",monospace; font-size:8.4pt; background:var(--mist); padding:.5pt 2.5pt; border-radius:2pt; color:#0E3A6B;}
+pre{font-family:"DejaVu Sans Mono",monospace; font-size:7.9pt; line-height:1.42; background:#0E1B2E; color:#E4ECF6; padding:9pt 11pt; border-radius:4pt; border-left:3pt solid var(--mint); white-space:pre-wrap; word-wrap:break-word; overflow-wrap:anywhere; page-break-inside:avoid; margin:.6em 0 .8em;}
+pre code{background:none; color:inherit; padding:0; font-size:inherit;}
+
+/* tables */
+table{width:100%; border-collapse:collapse; margin:.6em 0 1em; font-size:8.7pt; line-height:1.32; page-break-inside:auto;}
+thead{display:table-header-group;}
+tr{page-break-inside:avoid;}
+th{background:var(--navy); color:#fff; font-family:"Inter"; font-weight:650; font-size:8pt; text-align:left; padding:5pt 6pt; letter-spacing:.01em;}
+td{padding:4.2pt 6pt; border-bottom:.5pt solid var(--rule); vertical-align:top;}
+tbody tr:nth-child(even) td{background:#F7F9FC;}
+td code{font-size:7.8pt;}
+table caption{caption-side:top; text-align:left; font:700 8.5pt "Inter"; color:var(--mint-d); margin-bottom:3pt; letter-spacing:.04em; text-transform:uppercase;}
+
+/* callouts */
+.callout{border-radius:5pt; padding:8pt 11pt 6pt; margin:.75em 0 .9em; page-break-inside:avoid; border-left:4pt solid; font-size:9.9pt;}
+.callout > p:first-child{margin-top:0}
+.callout::before{display:block; font:800 7.6pt "Inter"; letter-spacing:.14em; text-transform:uppercase; margin-bottom:3pt;}
+.definition{background:var(--mint-l); border-color:var(--mint-d);} .definition::before{content:"Definition"; color:var(--mint-d);}
+.why{background:var(--blue-l); border-color:var(--navy2);} .why::before{content:"Why it matters"; color:var(--navy2);}
+.how{background:var(--mist); border-color:#6B7A90;} .how::before{content:"How it works"; color:#4A5A70;}
+.realworld{background:#F2F7F5; border-color:#5BA88E;} .realworld::before{content:"Real-world example"; color:#3E8A71;}
+.soc{background:#EEF2F9; border-color:var(--navy);} .soc::before{content:"SOC example"; color:var(--navy);}
+.mistake{background:var(--warn-l); border-color:var(--warn);} .mistake::before{content:"Common mistakes & misconceptions"; color:var(--warn);}
+.exam{background:var(--gold-l); border-color:var(--gold);} .exam::before{content:"How Cisco may test this"; color:#9A7419;}
+.confuse{background:#F6F1FA; border-color:#7C5BA6;} .confuse::before{content:"Easily confused"; color:#6A4B93;}
+.memory{background:var(--mint-l); border-color:var(--mint); border-left-style:dashed;} .memory::before{content:"Memory aid"; color:var(--mint-d);}
+.note{background:var(--mist); border-color:var(--navy2);} .note::before{content:"Note"; color:var(--navy2);}
+.update{background:#FFF7E8; border-color:#E0A030;} .update::before{content:"Currency check — exam vs. current standards"; color:#A86E00;}
+.cissp{background:#EEF2F9; border-color:#2E5C99;} .cissp::before{content:"CISSP bridge"; color:#2E5C99;}
+
+/* chapter furniture */
+.objectives{background:var(--navy); color:#fff; border-radius:6pt; padding:11pt 14pt 8pt; margin:.6em 0 1.1em; page-break-inside:avoid;}
+.objectives::before{content:"Learning objectives"; display:block; font:800 7.8pt "Inter"; letter-spacing:.16em; text-transform:uppercase; color:var(--mint); margin-bottom:4pt;}
+.objectives li::marker{color:var(--mint);} .objectives strong,.objectives code{color:var(--mint); background:none;}
+.blueprint{font:600 8pt "Inter"; color:#6B7A90; margin:-.2em 0 .6em;}
+.blueprint b{color:var(--mint-d)}
+.takeaways{border:1.4pt solid var(--mint); border-radius:6pt; padding:9pt 13pt 6pt; margin:1.2em 0; page-break-inside:avoid;}
+.takeaways::before{content:"Key takeaways"; display:block; font:800 8pt "Inter"; letter-spacing:.15em; text-transform:uppercase; color:var(--mint-d); margin-bottom:3pt;}
+.quiz{border-top:2pt solid var(--navy); margin-top:1.3em; padding-top:.4em;}
+.quiz::before{content:"Chapter quiz"; display:block; font:800 8.5pt "Inter"; letter-spacing:.15em; text-transform:uppercase; color:var(--navy); margin-bottom:4pt;}
+.quiz ol > li{margin-bottom:.45em;}
+.quiz ol[type="A"]{margin:.2em 0 .2em; }
+.answers{font-size:8.6pt; color:#4A5A70; background:var(--mist); border-radius:4pt; padding:6pt 10pt; margin-top:.6em; page-break-inside:avoid;}
+.answers::before{content:"Quiz answers"; display:block; font:800 7.4pt "Inter"; letter-spacing:.14em; text-transform:uppercase; color:#4A5A70; margin-bottom:2pt;}
+
+figure{margin:.9em 0 1.1em; page-break-inside:avoid; text-align:center;}
+figure img, figure svg{max-width:100%; max-height:3.3in;}
+figcaption{font:600 8.2pt "Inter"; color:#4A5A70; margin-top:4pt; text-align:center;}
+figcaption::before{content:"Figure · "; color:var(--mint-d); font-weight:800;}
+
+/* cover */
+.cover{page:cover; height:11in; width:8.5in; background:var(--navy); color:#fff; position:relative; overflow:hidden; break-after:page;}
+.cover .band{position:absolute; left:0; top:0; width:.38in; height:11in; background:var(--mint);}
+.cover .grid{position:absolute; right:-.6in; top:1.2in; width:5.2in; opacity:.16;}
+.cover .inner{position:absolute; left:1.05in; top:1.45in; right:.9in;}
+.cover .kicker{font:800 9pt "Inter"; letter-spacing:.3em; text-transform:uppercase; color:var(--mint);}
+.cover .title{font:800 40pt/1.04 "Inter"; margin:.25in 0 .18in; letter-spacing:-.02em; color:#fff;}
+.cover .sub{font:500 14pt/1.35 "Inter"; color:#C9D6E8; max-width:5.4in;}
+.cover .meta{position:absolute; left:1.05in; bottom:1.1in; right:.9in; font:500 9pt/1.6 "Inter"; color:#9FB2CC; border-top:.8pt solid #2B4A75; padding-top:.16in;}
+.cover .meta b{color:#fff; font-weight:700}
+.cover .pill{display:inline-block; border:1pt solid var(--mint); color:var(--mint); border-radius:20pt; padding:3pt 10pt; font:700 8pt "Inter"; letter-spacing:.12em; margin-right:6pt; text-transform:uppercase;}
+
+/* part divider */
+.divider{page:divider; height:11in; width:8.5in; background:var(--navy); color:#fff; position:relative; break-before:page; break-after:page;}
+.divider .band{position:absolute; left:0; top:0; width:.38in; height:11in; background:var(--mint);}
+.divider .inner{position:absolute; left:1.05in; top:3.3in; right:1in;}
+.divider .pno{font:800 10pt "Inter"; letter-spacing:.3em; color:var(--mint); text-transform:uppercase;}
+.divider .ptitle{font:800 34pt/1.08 "Inter"; margin:.15in 0 .2in; color:#fff;}
+.divider .pdesc{font:500 11.5pt/1.5 "Inter"; color:#C9D6E8; max-width:5.3in;}
+.divider .weight{margin-top:.3in; font:700 9pt "Inter"; color:var(--mint); letter-spacing:.1em;}
+
+/* front matter + toc */
+.front{page:front;}
+.toc{page:front; break-before:page;}
+
+.toc ul{list-style:none; padding:0; margin:0;}
+.toc li{margin:0; padding:0;}
+.toc li.tpart{font:800 8.2pt "Inter"; letter-spacing:.16em; text-transform:uppercase; color:var(--mint-d); margin:.9em 0 .25em;}
+.toc li a{display:block; color:var(--ink);}
+.toc li.t1 a{font:700 10pt "Inter"; color:var(--navy); margin-top:.35em; padding:2pt 0;}
+.toc li.t2 a{font:400 9.2pt "Source Sans 3"; padding:.6pt 0 .6pt 1.1em; color:#3A4658;}
+.toc li a::after{content: leader(dotted) target-counter(attr(href), page); color:#6B7A90; font-weight:600;}
+
+.small{font-size:8.6pt; color:#4A5A70;}
+.center{text-align:center}
+.pb{break-before:page;}
+.keep{page-break-inside:avoid;}
+.twocol{column-count:2; column-gap:.3in;}
+
+/* question bank */
+.q{page-break-inside:avoid; margin:0 0 .95em; padding:0 0 .7em; border-bottom:.5pt solid var(--rule);}
+.qhead{font:700 8pt "Inter"; color:#6B7A90; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2pt;}
+.qhead .qn{display:inline-block; background:var(--navy); color:#fff; border-radius:3pt; padding:1pt 6pt; margin-right:6pt; letter-spacing:0;}
+.qhead .tag{color:var(--mint-d); margin-right:8pt}
+.stem{margin:.2em 0 .35em; font-size:10.2pt;}
+.opts{list-style:none; padding-left:.2em; margin:.2em 0;}
+.opts li{margin:.18em 0; padding-left:1.6em; text-indent:-1.6em;}
+.opts li b{display:inline-block; width:1.6em; text-indent:0; color:var(--navy);}
+.akey{page-break-inside:auto; margin-bottom:1.1em; padding-bottom:.6em; border-bottom:.5pt solid var(--rule);}
+.akey .ans{font:800 10pt "Inter"; color:var(--mint-d); margin:.15em 0 .2em;}
+.akey table{font-size:8.4pt; margin:.35em 0 .3em;}
+.akey .meta{font:600 7.8pt "Inter"; color:#6B7A90;}
+.answergrid td{text-align:center; font-family:"Inter"; font-size:8pt; padding:3pt;}
+
+/* flashcards */
+.cards{width:100%; border-collapse:separate; border-spacing:0 5pt;}
+.card td{border:1pt solid var(--rule); background:#fff !important; vertical-align:middle; height:0.8in; padding:6pt 10pt;}
+.card td.front{width:38%; background:var(--mint-l) !important; border-right:1.2pt dashed var(--mint-d); font:700 10.5pt/1.25 "Inter"; color:var(--navy); border-radius:5pt 0 0 5pt;}
+.card td.back{font-size:9pt; line-height:1.38; border-radius:0 5pt 5pt 0;}
+.card .cat{display:block; font:700 6.6pt "Inter"; letter-spacing:.14em; text-transform:uppercase; color:var(--mint-d); margin-bottom:3pt;}
+.card .cid{float:right; font:600 6.5pt "Inter"; color:#9AA6B6;}
+
+/* study plan */
+.plan td{font-size:8.6pt;}
+.plan td:first-child{font:800 9pt "Inter"; color:var(--navy); width:.55in;}
+.chk{display:inline-block; width:8pt; height:8pt; border:1pt solid var(--navy2); border-radius:1.5pt; vertical-align:-1pt; margin-right:3pt;}
+.tracker td{height:.3in;}

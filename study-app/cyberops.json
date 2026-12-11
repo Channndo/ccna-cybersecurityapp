@@ -1,0 +1,3629 @@
+{
+ "title": "Cisco CyberOps Associate 1.0 — Final Exam Review",
+ "version": "cyberops-20261210b",
+ "notice": "Personal study record of a Cisco Networking Academy course final. Not an official Cisco answer key. Practice items are written for this guide from the recorded answers. Third-party references are unofficial and paraphrased.",
+ "topics": [
+  "Networking fundamentals",
+  "TCP/IP and OSI",
+  "IPv4 and IPv6",
+  "Network protocols",
+  "DNS, DHCP and ARP",
+  "Linux administration",
+  "Windows administration",
+  "Network security monitoring",
+  "SIEM and Security Onion",
+  "Threat intelligence",
+  "Malware and attack vectors",
+  "Firewalls and IDS/IPS",
+  "Cryptography and digital signatures",
+  "Incident response",
+  "NIST frameworks",
+  "Vulnerability management",
+  "Risk management",
+  "Access control and authentication"
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "label": "1",
+   "title": "Subnet for a /26 host",
+   "topic": "IPv4 and IPv6",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 1 — 192.168.1.64 /26, subnet mask 255.255.255.192.",
+   "option_numbers": [
+    1
+   ],
+   "answers": [
+    "192.168.1.64/26 (mask 255.255.255.192)"
+   ],
+   "matching": null,
+   "explanation": "A /26 has 26 network bits: mask 255.255.255.192, block size 64, so subnets start at .0, .64, .128, .192. A host from .65 to .126 belongs to 192.168.1.64/26 (broadcast .127, 62 usable hosts).",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 791 (IPv4)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Recorded answer text agrees with the third-party reference answer and is technically correct."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "A host has address 192.168.1.100 with a /26 prefix. Which subnet does it belong to?",
+    "o": [
+     "192.168.1.64/26, mask 255.255.255.192",
+     "192.168.1.96/26, mask 255.255.255.224",
+     "192.168.1.0/26, mask 255.255.255.192",
+     "192.168.1.64/27, mask 255.255.255.224"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct: /26 blocks of 64 → .64–.127 contains .100.",
+     "/26 cannot start at .96 (not a multiple of 64), and .224 is a /27 mask.",
+     ".0/26 spans only .0–.63.",
+     "A /27 would be .96/27 for .100; mask and prefix here don't fit the question."
+    ]
+   },
+   "third_party": {
+    "status": "resolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which subnet is the second usable one when 192.168.1.0/24 is divided into four subnets?",
+    "reference_answer": [
+     "192.168.1.64, mask 255.255.255.192"
+    ],
+    "note": "Agrees with the recorded answer text."
+   }
+  },
+  {
+   "n": 2,
+   "label": "2",
+   "title": "ARP",
+   "topic": "DNS, DHCP and ARP",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 3 and 4 — ARP.",
+   "option_numbers": [
+    3,
+    4
+   ],
+   "answers": [
+    "Option 3",
+    "Option 4"
+   ],
+   "matching": null,
+   "explanation": "ARP resolves a known IPv4 address to an unknown MAC address on the local segment: the requester broadcasts, the owner of the IP replies by unicast. Hosts cache results in the ARP table. ARP has no authentication, which enables ARP spoofing.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 826 (ARP)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded. Q17 and Q51 record ARP statements that may correspond to these two options."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    17,
+    51
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements about ARP are true? (Choose two.)",
+    "o": [
+     "A host sends an ARP request as a broadcast when it knows the destination IPv4 address but not its MAC address.",
+     "The device that owns the requested IPv4 address sends an ARP reply.",
+     "ARP resolves domain names to IPv4 addresses.",
+     "ARP requests are routed to remote networks so the remote host can reply.",
+     "ARP replies are authenticated, which prevents spoofing."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "That is DNS.",
+     "ARP stays on the local segment; for remote hosts you ARP for the default gateway.",
+     "ARP has no authentication; that's why ARP poisoning works."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which two statements describe how ARP works?",
+    "reference_answer": [
+     "A host broadcasts an ARP request when it lacks the MAC for a local destination",
+     "The device with the destination IPv4 address replies"
+    ],
+    "note": "Same substance as recorded Q17 and Q51. Which option numbers these were on your exam can't be confirmed."
+   }
+  },
+  {
+   "n": 3,
+   "label": "3",
+   "title": "Virus characteristics",
+   "topic": "Malware and attack vectors",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 2 and 3 — Virus characteristics.",
+   "option_numbers": [
+    2,
+    3
+   ],
+   "answers": [
+    "Option 2",
+    "Option 3"
+   ],
+   "matching": null,
+   "explanation": "A virus attaches itself to a host file or program and needs a user or host action (running the program, opening the file) to execute and spread. Contrast: a worm self-propagates across the network; a trojan masquerades as legitimate software.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO characteristics describe a computer virus? (Choose two.)",
+    "o": [
+     "It attaches to a host file or program.",
+     "It requires a user or host action to activate.",
+     "It replicates across networks on its own by exploiting vulnerabilities.",
+     "It disguises itself as a legitimate application to trick users.",
+     "It only runs in memory and never touches disk."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "That describes a worm.",
+     "That describes a trojan horse.",
+     "That describes fileless malware, not viruses as a class."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which two statements are characteristics of a virus?",
+    "reference_answer": [
+     "A virus typically requires end-user activation",
+     "A virus can lie dormant and activate at a specific time or date"
+    ],
+    "note": "The reference's second answer (dormancy) differs from this guide's practice item (attaches to a host file). Both are true of viruses; on the exam, choose the options matching the reference. Your option numbers can't be confirmed."
+   }
+  },
+  {
+   "n": 4,
+   "label": "4",
+   "title": "IPv6",
+   "topic": "IPv4 and IPv6",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 1 and 2 — IPv6.",
+   "option_numbers": [
+    1,
+    2
+   ],
+   "answers": [
+    "Option 1",
+    "Option 2"
+   ],
+   "matching": null,
+   "explanation": "IPv6 uses 128-bit addresses, a fixed 40-byte header, no header checksum, no broadcast (multicast instead), Neighbor Discovery instead of ARP, and only the source host fragments.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 8200 (IPv6)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements about IPv6 are true? (Choose two.)",
+    "o": [
+     "IPv6 addresses are 128 bits long.",
+     "IPv6 uses Neighbor Discovery (ICMPv6) instead of ARP.",
+     "IPv6 uses broadcast to reach all hosts on a link.",
+     "Routers fragment IPv6 packets that exceed the link MTU.",
+     "The IPv6 header includes a header checksum."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "IPv6 has no broadcast; it uses multicast.",
+     "Only the source fragments in IPv6.",
+     "IPv6 removed the header checksum."
+    ]
+   },
+   "third_party": {
+    "status": "unresolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Several IPv6 choose-two questions exist in the pool (for example SLAAC characteristics; ICMPv6 messages used for address resolution).",
+    "reference_answer": [],
+    "note": "Can't tell which IPv6 question you had."
+   }
+  },
+  {
+   "n": 5,
+   "label": "5",
+   "title": "Syslog",
+   "topic": "Network security monitoring",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 1, 3 and 6 — Syslog.",
+   "option_numbers": [
+    1,
+    3,
+    6
+   ],
+   "answers": [
+    "Option 1",
+    "Option 3",
+    "Option 6"
+   ],
+   "matching": null,
+   "explanation": "Syslog (RFC 5424) is the standard for sending device and system log messages to a central server, traditionally over UDP 514. Each message carries a facility and a severity level from 0 (emergency) to 7 (debug). Cisco devices send syslog to collectors and SIEMs.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 5424 (Syslog)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded. Q42 records 'Syslog → uses UDP port 514'."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    42
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which THREE statements about syslog are true? (Choose three.)",
+    "o": [
+     "It commonly sends messages to a server on UDP port 514.",
+     "Each message has a severity level from 0 to 7.",
+     "It lets devices send event messages to a central collector.",
+     "Severity level 7 is the most critical.",
+     "It encrypts all messages by default.",
+     "It is used to synchronize device clocks."
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Correct.",
+     "0 (emergency) is most critical; 7 is debug.",
+     "Classic syslog is cleartext; TLS (port 6514) must be configured.",
+     "That is NTP."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which three functions does syslog provide?",
+    "reference_answer": [
+     "Selecting the type of logging information captured",
+     "Gathering logging information for monitoring and troubleshooting",
+     "Specifying where captured messages are sent"
+    ],
+    "note": "Your option numbers can't be confirmed against these."
+   }
+  },
+  {
+   "n": 6,
+   "label": "6",
+   "title": "IPsec tunnel",
+   "topic": "Networking fundamentals",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 1 — IPsec tunnel.",
+   "option_numbers": [
+    1
+   ],
+   "answers": [
+    "Option 1: IPsec tunnel"
+   ],
+   "matching": null,
+   "explanation": "IPsec in tunnel mode encrypts and authenticates the entire original IP packet and adds a new IP header, creating a secure tunnel between sites or between a client and a VPN gateway. ESP (IP protocol 50) provides confidentiality; IKE (UDP 500) negotiates keys.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 4301 (IPsec architecture)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Can't verify until the original wording is recovered: the answer depends on what the question asked (see third-party reference)."
+   },
+   "needs_recovery": true,
+   "discrepancy": "Possible conflict with a third-party reference (GRE vs. IPsec). Recorded answer kept; see third-party reference.",
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "A company needs to securely connect a branch office network to headquarters over the internet, encrypting all traffic between the sites. What should it use?",
+    "o": [
+     "A site-to-site IPsec VPN tunnel",
+     "A GRE tunnel without encryption",
+     "SNMPv2c",
+     "A VLAN trunk"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "GRE encapsulates but does not encrypt.",
+     "SNMP is device management, not site connectivity.",
+     "VLAN trunks don't cross the internet or encrypt."
+    ]
+   },
+   "third_party": {
+    "status": "conflict-possible",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Possibly: which solution between sites can encapsulate any Layer 3 protocol (including multicast)?",
+    "reference_answer": [
+     "A GRE tunnel"
+    ],
+    "note": "If your question asked about carrying any Layer 3 protocol or multicast between sites, the reference answer is GRE, not IPsec: IPsec alone carries only unicast IP, so GRE is often run inside IPsec when encryption is also needed. If your question asked about encrypting site-to-site traffic, IPsec is correct. Recorded answer kept until the original wording is recovered."
+   }
+  },
+  {
+   "n": 7,
+   "label": "7",
+   "title": "TACACS+ / RADIUS",
+   "topic": "Access control and authentication",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 2 and 5 — TACACS+/RADIUS.",
+   "option_numbers": [
+    2,
+    5
+   ],
+   "answers": [
+    "Option 2",
+    "Option 5"
+   ],
+   "matching": null,
+   "explanation": "TACACS+ uses TCP 49, encrypts the entire payload, and separates authentication, authorization, and accounting. RADIUS uses UDP 1812/1813, encrypts only the password, and combines authentication and authorization.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 8907 (TACACS+)",
+    "RFC 2865 (RADIUS)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded. Q40 records TACACS+ features."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    9,
+    40
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements correctly compare TACACS+ and RADIUS? (Choose two.)",
+    "o": [
+     "TACACS+ encrypts the entire body of the packet; RADIUS encrypts only the password.",
+     "RADIUS combines authentication and authorization; TACACS+ separates them.",
+     "RADIUS uses TCP port 49.",
+     "TACACS+ uses UDP ports 1812 and 1813.",
+     "Both protocols send passwords in cleartext."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "TCP 49 is TACACS+.",
+     "UDP 1812/1813 are RADIUS.",
+     "Both protect the password at minimum."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which two features do TACACS+ and RADIUS both include?",
+    "reference_answer": [
+     "Password encryption",
+     "Use of transport-layer protocols"
+    ],
+    "note": "This asks what the two protocols have in common, not how they differ. Separate authentication/authorization (TACACS+ only) and 802.1X (RADIUS) are the traps. Your option numbers can't be confirmed."
+   }
+  },
+  {
+   "n": 8,
+   "label": "8",
+   "title": "Digital signatures",
+   "topic": "Cryptography and digital signatures",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 2 and 4 — Digital signatures.",
+   "option_numbers": [
+    2,
+    4
+   ],
+   "answers": [
+    "Option 2",
+    "Option 4"
+   ],
+   "matching": null,
+   "explanation": "A digital signature is created with the signer's private key over a hash of the message and verified with the signer's public key. It provides data integrity, source authentication, and nonrepudiation.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "NIST FIPS 186-5 (Digital Signature Standard, 2023)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded. Q57 records the three properties."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    26,
+    41,
+    57
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements about digital signatures are true? (Choose two.)",
+    "o": [
+     "The sender signs with their own private key.",
+     "The recipient verifies with the sender's public key.",
+     "The sender signs with the recipient's public key.",
+     "Digital signatures encrypt the message for confidentiality.",
+     "A shared symmetric key is used to sign."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Encrypting with the recipient's public key is for confidentiality, not signing.",
+     "Signatures don't provide confidentiality by themselves.",
+     "That describes an HMAC, which can't provide nonrepudiation."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which two assurances does digital signing give for downloaded code?",
+    "reference_answer": [
+     "The code hasn't been modified since it left the publisher",
+     "The code is authentic and actually comes from the publisher"
+    ],
+    "note": "Your option numbers can't be confirmed."
+   }
+  },
+  {
+   "n": 9,
+   "label": "9",
+   "title": "RADIUS",
+   "topic": "Access control and authentication",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 3 and 4 — RADIUS.",
+   "option_numbers": [
+    3,
+    4
+   ],
+   "answers": [
+    "Option 3",
+    "Option 4"
+   ],
+   "matching": null,
+   "explanation": "RADIUS is an open-standard AAA protocol (RFC 2865/2866) using UDP 1812 (authentication) and 1813 (accounting). It combines authentication and authorization and encrypts only the user password. It is widely used for 802.1X, VPN, and wireless network access.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 2865 (RADIUS)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    7,
+    40
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO are characteristics of RADIUS? (Choose two.)",
+    "o": [
+     "It uses UDP ports 1812 and 1813.",
+     "It combines authentication and authorization.",
+     "It uses TCP port 49.",
+     "It encrypts the entire packet body.",
+     "It is a Cisco-proprietary protocol."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "That's TACACS+.",
+     "RADIUS encrypts only the password.",
+     "RADIUS is an open IETF standard."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which two features are included in RADIUS authentication?",
+    "reference_answer": [
+     "A single process for authentication and authorization",
+     "Passwords hidden during transmission"
+    ],
+    "note": "Your option numbers can't be confirmed."
+   }
+  },
+  {
+   "n": 10,
+   "label": "10",
+   "title": "Peer-to-peer",
+   "topic": "Networking fundamentals",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 3 — Peer-to-peer.",
+   "option_numbers": [
+    3
+   ],
+   "answers": [
+    "Option 3: Peer-to-peer"
+   ],
+   "matching": null,
+   "explanation": "In a peer-to-peer network, each device can act as both client and server, sharing resources without a dedicated server. It's simple and cheap for small networks but hard to secure, scale, and administer centrally.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only the option number and label were recorded."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "In which network model can every device act as both a client and a server, with no dedicated server?",
+    "o": [
+     "Peer-to-peer",
+     "Client/server",
+     "Three-tier",
+     "Spine-leaf"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Client/server uses dedicated servers.",
+     "Three-tier is a campus design model.",
+     "Spine-leaf is a data-center topology."
+    ]
+   },
+   "third_party": {
+    "status": "identified",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "What is a difference between the peer-to-peer and client-server models?",
+    "reference_answer": [
+     "Every device in a peer-to-peer network can function as a client or a server"
+    ],
+    "note": "Agrees with this guide's explanation. Your option number can't be confirmed."
+   }
+  },
+  {
+   "n": 11,
+   "label": "11",
+   "title": "DNS / DHCP",
+   "topic": "DNS, DHCP and ARP",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Options 1 and 5 — DNS/DHCP.",
+   "option_numbers": [
+    1,
+    5
+   ],
+   "answers": [
+    "Option 1",
+    "Option 5"
+   ],
+   "matching": null,
+   "explanation": "DNS resolves names to IP addresses (UDP/TCP 53). DHCP automatically assigns IP address, mask, gateway, and DNS server settings using DORA (Discover, Offer, Request, Acknowledge) on UDP 67/68.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 1035 (DNS)",
+    "RFC 2131 (DHCP)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Only option numbers were recorded."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    22
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements are correct? (Choose two.)",
+    "o": [
+     "DNS resolves host names to IP addresses.",
+     "DHCP dynamically assigns IP configuration to hosts.",
+     "DHCP resolves MAC addresses from IP addresses.",
+     "DNS assigns default gateways to clients.",
+     "DNS uses only TCP port 80."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "That is ARP.",
+     "DHCP delivers gateway settings.",
+     "DNS uses port 53 (UDP and TCP)."
+    ]
+   },
+   "third_party": {
+    "status": "unresolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "No DNS-and-DHCP choose-two question was found. Nearest: which two tasks a local DNS server performs.",
+    "reference_answer": [
+     "Forwarding name-resolution requests between servers",
+     "Mapping names to IP addresses for internal hosts"
+    ],
+    "note": "Possibly a different question; treat as unconfirmed."
+   }
+  },
+  {
+   "n": 12,
+   "label": "12",
+   "title": "Trojan horse",
+   "topic": "Malware and attack vectors",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 4 — Trojan horse.",
+   "option_numbers": [
+    4
+   ],
+   "answers": [
+    "Option 4: Trojan horse"
+   ],
+   "matching": null,
+   "explanation": "A trojan horse is malware disguised as legitimate or desirable software. It relies on the user to install or run it and does not self-replicate.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Recorded answer text agrees with the third-party reference answer and is technically correct."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "A user downloads a free game that also secretly installs a backdoor. Which type of malware is this?",
+    "o": [
+     "Trojan horse",
+     "Worm",
+     "Virus",
+     "Ransomware"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct: malicious code hidden inside legitimate-looking software.",
+     "Worms self-propagate across networks.",
+     "Viruses attach to host files and spread when they run.",
+     "Ransomware encrypts data for payment."
+    ]
+   },
+   "third_party": {
+    "status": "resolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "What is a characteristic of a Trojan horse?",
+    "reference_answer": [
+     "Malware is contained in a seemingly legitimate executable program"
+    ],
+    "note": "Agrees with the recorded answer (also option 4 on the reference page)."
+   }
+  },
+  {
+   "n": 13,
+   "label": "13",
+   "title": "/20 subnet mask",
+   "topic": "IPv4 and IPv6",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 3 — 255.255.240.0 (/20).",
+   "option_numbers": [
+    3
+   ],
+   "answers": [
+    "255.255.240.0 (/20)"
+   ],
+   "matching": null,
+   "explanation": "/20 = 8 + 8 + 4 network bits, so the third octet is 11110000 = 240. A /20 holds 2^12 − 2 = 4,094 usable hosts.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 791 (IPv4)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Recorded answer text agrees with the third-party reference answer and is technically correct."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which subnet mask is equivalent to a /20 prefix?",
+    "o": [
+     "255.255.240.0",
+     "255.255.248.0",
+     "255.255.224.0",
+     "255.255.255.240"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "That is /21.",
+     "That is /19.",
+     "That is /28."
+    ]
+   },
+   "third_party": {
+    "status": "resolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which subnet mask is equivalent to /20?",
+    "reference_answer": [
+     "255.255.240.0"
+    ],
+    "note": "Agrees with the recorded answer text. You recorded it as option 3; the reference lists it 4th, which shows option order differs between your exam and the reference."
+   }
+  },
+  {
+   "n": 14,
+   "label": "14",
+   "title": "TTL reaches zero",
+   "topic": "TCP/IP and OSI",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 3 — TTL reaches zero.",
+   "option_numbers": [
+    3
+   ],
+   "answers": [
+    "TTL reaches zero"
+   ],
+   "matching": null,
+   "explanation": "Each router decrements the IPv4 TTL by 1. When it reaches zero, the router discards the packet and sends ICMP Time Exceeded (type 11) to the source. This prevents routing loops from circulating packets forever and is how traceroute maps paths.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 791 (IPv4)",
+    "RFC 792 (ICMP)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Recorded answer text agrees with the third-party reference answer and is technically correct."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "When does a router discard an IPv4 packet and send an ICMP Time Exceeded message to the source?",
+    "o": [
+     "When the TTL reaches zero",
+     "When the destination port is closed",
+     "When the packet is larger than 64 bytes",
+     "When the checksum is correct"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "A closed UDP port triggers ICMP Port Unreachable (type 3, code 3).",
+     "Size alone doesn't trigger Time Exceeded.",
+     "A correct checksum means the packet is valid."
+    ]
+   },
+   "third_party": {
+    "status": "resolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "When does a router stop forwarding a traceroute packet?",
+    "reference_answer": [
+     "When the TTL field reaches zero"
+    ],
+    "note": "Agrees with the recorded answer text (your option 3; the reference lists it 4th)."
+   }
+  },
+  {
+   "n": 15,
+   "label": "15",
+   "title": "Destination port",
+   "topic": "TCP/IP and OSI",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 1 — Destination port.",
+   "option_numbers": [
+    1
+   ],
+   "answers": [
+    "Destination port"
+   ],
+   "matching": null,
+   "explanation": "The destination port in the TCP or UDP header tells the receiving host which application or service should receive the segment (for example 443 for HTTPS). Together with IP addresses and protocol it forms the 5-tuple.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 9293 (TCP)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Recorded answer text agrees with the third-party reference answer and is technically correct."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which transport-layer header field identifies the application service on the receiving host?",
+    "o": [
+     "Destination port",
+     "Source port",
+     "Sequence number",
+     "Window size"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "The source port identifies the sending application's session.",
+     "Sequence numbers order bytes.",
+     "Window size controls flow."
+    ]
+   },
+   "third_party": {
+    "status": "resolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which information lets a PC deliver a reply to the correct browser application?",
+    "reference_answer": [
+     "The destination port number"
+    ],
+    "note": "Agrees with the recorded answer text (your option 1; the reference lists it 2nd)."
+   }
+  },
+  {
+   "n": 16,
+   "label": "16",
+   "title": "Missing",
+   "topic": "Networking fundamentals",
+   "format": "unknown",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": null,
+   "option_numbers": null,
+   "answers": [],
+   "matching": null,
+   "explanation": "",
+   "why_others": "",
+   "difficulty": "Unknown",
+   "sources": [],
+   "confidence": "none",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "No answer was recorded for this question. Nothing has been filled in."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [],
+   "practice": null,
+   "third_party": {
+    "status": "unresolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": null,
+    "reference_answer": [],
+    "note": "Nothing was recorded, so there is nothing to look up."
+   }
+  },
+  {
+   "n": 17,
+   "label": "17",
+   "title": "ARP request and reply",
+   "topic": "DNS, DHCP and ARP",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "ARP broadcasts when the destination IP is known but the MAC address is unknown; the destination device responds with an ARP reply.",
+   "option_numbers": null,
+   "answers": [
+    "A host sends an ARP broadcast when it knows the destination IP but not the MAC address.",
+    "The device with the destination IPv4 address responds with an ARP reply."
+   ],
+   "matching": null,
+   "explanation": "Matches RFC 826 behavior: requests are Layer 2 broadcasts (ff:ff:ff:ff:ff:ff); the reply is unicast from the owner of the IP.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 826 (ARP)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": "Q51 records the same two statements. Either the exam repeated the question or the record duplicates one entry. Both are kept; practice uses Q51's item only once.",
+   "related": [
+    2,
+    51
+   ],
+   "practice": null,
+   "third_party": null
+  },
+  {
+   "n": 18,
+   "label": "18",
+   "title": "Wireshark: packet capture",
+   "topic": "Network security monitoring",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Wireshark — packet capture and PCAP files.",
+   "option_numbers": null,
+   "answers": [
+    "Wireshark"
+   ],
+   "matching": null,
+   "explanation": "Wireshark is a packet analyzer that captures live traffic and opens/saves PCAP/PCAPNG files, decoding protocols layer by layer for analysis.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "Wireshark documentation"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [
+    31
+   ],
+   "practice": {
+    "type": "single",
+    "s": "Which tool captures network traffic and saves it as PCAP files for protocol analysis?",
+    "o": [
+     "Wireshark",
+     "Nmap",
+     "Snort in alert-only mode",
+     "Netstat"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Nmap scans for hosts and ports.",
+     "Snort can log packets but is primarily an IDS; Wireshark is the capture-and-analysis tool.",
+     "Netstat lists local connections, not packet contents."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 19,
+   "label": "19",
+   "title": "Sliding window",
+   "topic": "TCP/IP and OSI",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Sliding window — TCP flow control.",
+   "option_numbers": null,
+   "answers": [
+    "Sliding window (TCP flow control)"
+   ],
+   "matching": null,
+   "explanation": "TCP flow control uses the receiver's advertised window size: the sender may have only that many unacknowledged bytes in flight, and the window 'slides' forward as acknowledgments arrive. This prevents a fast sender from overwhelming a slow receiver.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 9293 (TCP)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Don't confuse with sliding-window anomaly detection (a SIEM technique) from the 200-201 blueprint."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which TCP mechanism lets the receiver control how much data the sender transmits before waiting for an acknowledgment?",
+    "o": [
+     "Sliding window",
+     "Three-way handshake",
+     "Sequence number randomization",
+     "Urgent pointer"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "The handshake establishes the session.",
+     "Randomization defends against hijacking.",
+     "The urgent pointer marks priority data."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 20,
+   "label": "20",
+   "title": "Dynamic NAT matching",
+   "topic": "Networking fundamentals",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Dynamic NAT matching order: C, A, E, B, D.",
+   "option_numbers": null,
+   "answers": [
+    "C, A, E, B, D"
+   ],
+   "matching": null,
+   "explanation": "Dynamic NAT maps inside local addresses to a pool of inside global addresses. The recorded sequence is a letter order for a matching/ordering item whose items weren't recorded.",
+   "why_others": "Items unknown.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 3022 (NAT)"
+   ],
+   "confidence": "low",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "The letter order can't be interpreted or checked without the original items."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each NAT term to its meaning.",
+    "pairs": [
+     {
+      "l": "Inside local",
+      "r": "The private address of the internal host"
+     },
+     {
+      "l": "Inside global",
+      "r": "The public address the internal host appears as"
+     },
+     {
+      "l": "Outside global",
+      "r": "The real public address of the external host"
+     },
+     {
+      "l": "Dynamic NAT",
+      "r": "Maps inside addresses to a pool of public addresses"
+     }
+    ],
+    "decoys": [
+     "Maps many hosts to one address using ports"
+    ]
+   },
+   "third_party": {
+    "status": "unresolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "No five-item dynamic NAT ordering question was found. The pool has a three-item NAT address-type matching question (inside local, inside global, outside global) for a PAT scenario.",
+    "reference_answer": [],
+    "note": "Your C, A, E, B, D order can't be checked."
+   }
+  },
+  {
+   "n": 21,
+   "label": "21",
+   "title": "IMAP",
+   "topic": "Network protocols",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "IMAP — maintains email on the server and synchronizes across devices.",
+   "option_numbers": null,
+   "answers": [
+    "IMAP"
+   ],
+   "matching": null,
+   "explanation": "IMAP (TCP 143, 993 with TLS) keeps mail on the server and synchronizes folders and read state across devices. POP3 typically downloads and deletes; SMTP sends.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 9051 (IMAP4rev2)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which protocol keeps email on the server and synchronizes it across multiple devices?",
+    "o": [
+     "IMAP",
+     "POP3",
+     "SMTP",
+     "SNMP"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "POP3 usually downloads mail and removes it from the server.",
+     "SMTP sends mail.",
+     "SNMP manages network devices."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 22,
+   "label": "22",
+   "title": "DHCP efficiency",
+   "topic": "DNS, DHCP and ARP",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "DHCP — more efficient than manually assigning IP addresses.",
+   "option_numbers": null,
+   "answers": [
+    "DHCP"
+   ],
+   "matching": null,
+   "explanation": "DHCP automates IP configuration (address, mask, gateway, DNS, lease), reducing errors and administrative work compared with static assignment. Security relevance: DHCP logs map IPs to MACs over time; rogue DHCP servers are an attack (mitigated by DHCP snooping).",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 2131 (DHCP)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [
+    11
+   ],
+   "practice": {
+    "type": "single",
+    "s": "Why do most networks use DHCP rather than static addressing for end devices?",
+    "o": [
+     "It automatically assigns IP configuration, which is more efficient and less error-prone.",
+     "It encrypts IP addresses.",
+     "It prevents ARP spoofing.",
+     "It translates private addresses to public ones."
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "DHCP doesn't encrypt anything.",
+     "Dynamic ARP Inspection (with DHCP snooping) does that.",
+     "That's NAT."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 23,
+   "label": "23",
+   "title": "CSMA/CA",
+   "topic": "Networking fundamentals",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "CSMA/CA — helps prevent collisions.",
+   "option_numbers": null,
+   "answers": [
+    "CSMA/CA"
+   ],
+   "matching": null,
+   "explanation": "Wi-Fi (802.11) uses Carrier Sense Multiple Access with Collision Avoidance: a station listens before transmitting and waits a random backoff, avoiding collisions it cannot detect on radio. Wired half-duplex Ethernet used CSMA/CD (collision detection).",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "IEEE 802.11 (CSMA/CA)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which access method do wireless LANs use to help avoid collisions?",
+    "o": [
+     "CSMA/CA",
+     "CSMA/CD",
+     "Token passing",
+     "Full-duplex switching"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "CSMA/CD detects collisions on legacy half-duplex Ethernet.",
+     "Token passing is used by legacy Token Ring.",
+     "Full-duplex wired links have no collisions at all."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 24,
+   "label": "24",
+   "title": "Matching (descriptions missing)",
+   "topic": "Networking fundamentals",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Matching: A→2, B→1, C→3. Original descriptions need recovery.",
+   "option_numbers": null,
+   "answers": [
+    "A→2",
+    "B→1",
+    "C→3"
+   ],
+   "matching": null,
+   "explanation": "",
+   "why_others": "Items unknown.",
+   "difficulty": "Unknown",
+   "sources": [],
+   "confidence": "low",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "Mapping recorded without the items it refers to."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [],
+   "practice": null,
+   "third_party": {
+    "status": "unresolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Several three-item matching questions exist (attack types; attack surfaces; Linux firewalls; attack categories).",
+    "reference_answer": [],
+    "note": "Can't tell which one A→2, B→1, C→3 belongs to."
+   }
+  },
+  {
+   "n": 25,
+   "label": "25",
+   "title": "DMZ traffic",
+   "topic": "Firewalls and IDS/IPS",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Option 4 — DMZ-origin traffic selectively permitted outside.",
+   "option_numbers": [
+    4
+   ],
+   "answers": [
+    "Traffic from the DMZ can be selectively permitted to the outside network"
+   ],
+   "matching": null,
+   "explanation": "In a three-interface firewall design: inside→DMZ and inside→outside are generally permitted; outside→DMZ is selectively permitted (e.g., to public web servers); DMZ→outside is selectively permitted; DMZ→inside and outside→inside are generally blocked.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Consistent with Cisco's NetAcad description of DMZ traffic flow."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "In a firewall design with inside, DMZ, and outside interfaces, which traffic flow is typically selectively permitted?",
+    "o": [
+     "Traffic originating from the DMZ going to the outside network",
+     "Traffic originating from the outside going to the inside network",
+     "Traffic originating from the DMZ going to the inside network",
+     "All traffic between all zones"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Outside-to-inside is generally blocked.",
+     "DMZ-to-inside is generally blocked; a compromised DMZ server must not reach internal hosts.",
+     "That defeats the purpose of zones."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 26,
+   "label": "26",
+   "title": "Digital signatures and sensors",
+   "topic": "Cryptography and digital signatures",
+   "format": "unknown",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Digital signatures and sensors. Original question wording needs recovery.",
+   "option_numbers": null,
+   "answers": [
+    "Digital signatures and sensors"
+   ],
+   "matching": null,
+   "explanation": "",
+   "why_others": "Items unknown.",
+   "difficulty": "Unknown",
+   "sources": [],
+   "confidence": "low",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "The recorded phrase can't be mapped to a question without the original wording."
+   },
+   "needs_recovery": true,
+   "discrepancy": null,
+   "related": [
+    8,
+    57
+   ],
+   "practice": null,
+   "third_party": {
+    "status": "unresolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "No question pairing digital signatures with sensors was found.",
+    "reference_answer": [],
+    "note": "Possibly a signature-based IDS/IPS question; can't confirm."
+   }
+  },
+  {
+   "n": 27,
+   "label": "27",
+   "title": "Indicators of compromise",
+   "topic": "Threat intelligence",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Indicators of compromise: malware-file features; IP addresses of attack servers; changes to end-system software.",
+   "option_numbers": null,
+   "answers": [
+    "Features of malware files",
+    "IP addresses of servers used in attacks",
+    "Changes made to end-system software"
+   ],
+   "matching": null,
+   "explanation": "IOCs are forensic evidence that a system was compromised: file hashes and features, attacker IPs and domains, registry or software changes. Contrast with indicators of attack (IOAs), which describe attacker behavior in progress.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "MITRE ATT&CK",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which THREE are examples of indicators of compromise? (Choose three.)",
+    "o": [
+     "Features of malware files, such as hashes",
+     "IP addresses of servers used in attacks",
+     "Unauthorized changes to end-system software",
+     "The organization's patch schedule",
+     "The number of employees in IT",
+     "A vendor's product roadmap"
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Correct.",
+     "A schedule is a process, not evidence of compromise.",
+     "Irrelevant to compromise.",
+     "Irrelevant to compromise."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 28,
+   "label": "28",
+   "title": "Testing types (matching)",
+   "topic": "Vulnerability management",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Penetration testing → evaluates possible consequences; vulnerability scanning → identifies weaknesses and misconfigurations; network scanning → identifies available resources.",
+   "option_numbers": null,
+   "answers": [
+    "Penetration testing → evaluates possible consequences",
+    "Vulnerability scanning → identifies weaknesses and misconfigurations",
+    "Network scanning → identifies available resources"
+   ],
+   "matching": [
+    {
+     "l": "Penetration testing",
+     "r": "Evaluates possible consequences of an attack"
+    },
+    {
+     "l": "Vulnerability scanning",
+     "r": "Identifies weaknesses and misconfigurations"
+    },
+    {
+     "l": "Network scanning",
+     "r": "Identifies available network resources"
+    }
+   ],
+   "explanation": "A network scan discovers hosts and services; a vulnerability scan checks them for known weaknesses; a penetration test exploits weaknesses (with authorization) to show real impact.",
+   "why_others": "N/A (matching).",
+   "difficulty": "Intermediate",
+   "sources": [
+    "NIST SP 800-115 (security testing)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each security testing type to what it does.",
+    "pairs": [
+     {
+      "l": "Penetration testing",
+      "r": "Evaluates the possible consequences of an attack"
+     },
+     {
+      "l": "Vulnerability scanning",
+      "r": "Identifies weaknesses and misconfigurations"
+     },
+     {
+      "l": "Network scanning",
+      "r": "Identifies available network resources"
+     }
+    ],
+    "decoys": [
+     "Records every packet for later analysis"
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 29,
+   "label": "29",
+   "title": "Port scanning / buffer overflow",
+   "topic": "Malware and attack vectors",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Port scanning identifies listening services. Buffer overflow writes beyond allocated memory.",
+   "option_numbers": null,
+   "answers": [
+    "Port scanning → identifies listening services",
+    "Buffer overflow → writes beyond allocated memory"
+   ],
+   "matching": [
+    {
+     "l": "Port scanning",
+     "r": "Identifies listening services"
+    },
+    {
+     "l": "Buffer overflow",
+     "r": "Writes data beyond allocated memory"
+    }
+   ],
+   "explanation": "Port scanning (reconnaissance) probes ports to find listening services. A buffer overflow writes more data than a buffer holds, overwriting adjacent memory and potentially hijacking execution.",
+   "why_others": "Remaining items of this matching question were not recorded.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "MITRE ATT&CK",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Both recorded pairs are correct. The question likely had more items, which were not recorded."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each attack technique to its description.",
+    "pairs": [
+     {
+      "l": "Port scanning",
+      "r": "Identifies services listening on a host"
+     },
+     {
+      "l": "Buffer overflow",
+      "r": "Writes data beyond the memory allocated to a buffer"
+     },
+     {
+      "l": "Phishing",
+      "r": "Tricks users with fraudulent messages"
+     },
+     {
+      "l": "SYN flood",
+      "r": "Exhausts connection resources with half-open sessions"
+     }
+    ],
+    "decoys": []
+   },
+   "third_party": null
+  },
+  {
+   "n": 30,
+   "label": "30",
+   "title": "DDoS",
+   "topic": "Malware and attack vectors",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "DDoS — distributed denial-of-service attack.",
+   "option_numbers": null,
+   "answers": [
+    "DDoS"
+   ],
+   "matching": null,
+   "explanation": "A distributed denial-of-service attack uses many sources, usually a botnet, to overwhelm a target's bandwidth, connection tables, or application resources.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Thousands of compromised IoT devices flood a website with traffic until it is unreachable. What type of attack is this?",
+    "o": [
+     "DDoS",
+     "DoS from a single host",
+     "Man-in-the-middle",
+     "SQL injection"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Many sources make it distributed.",
+     "MITM intercepts traffic rather than flooding.",
+     "SQL injection targets a database."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 31,
+   "label": "31",
+   "title": "Wireshark",
+   "topic": "Network security monitoring",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Wireshark.",
+   "option_numbers": null,
+   "answers": [
+    "Wireshark"
+   ],
+   "matching": null,
+   "explanation": "See Q18. The recorded answer is the tool name only.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "Wireshark documentation"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Tool name only; the specific question isn't recorded."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [
+    18
+   ],
+   "practice": null,
+   "third_party": null
+  },
+  {
+   "n": 32,
+   "label": "32",
+   "title": "Network TAP and SPAN",
+   "topic": "Network security monitoring",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Network TAP and SPAN — traffic monitoring.",
+   "option_numbers": null,
+   "answers": [
+    "Network TAP",
+    "SPAN (port mirroring)"
+   ],
+   "matching": null,
+   "explanation": "A network TAP is a passive device that copies all traffic on a link; SPAN is a switch feature that mirrors ports or VLANs to a monitoring port. Both feed IDS sensors and packet capture without being inline.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO methods copy network traffic to a monitoring device without placing it inline? (Choose two.)",
+    "o": [
+     "Network TAP",
+     "SPAN port mirroring",
+     "Inline IPS",
+     "NAT overload",
+     "Port security"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "An IPS is inline by definition.",
+     "NAT translates addresses.",
+     "Port security limits MAC addresses."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 33,
+   "label": "33",
+   "title": "TCP SYN flood",
+   "topic": "Malware and attack vectors",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "TCP SYN flood.",
+   "option_numbers": null,
+   "answers": [
+    "TCP SYN flood"
+   ],
+   "matching": null,
+   "explanation": "A SYN flood sends many SYNs (often with spoofed sources) and never completes the handshake, exhausting the server's half-open connection table. Mitigations: SYN cookies, rate limiting, firewall SYN protection.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 9293 (TCP)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "A server's connection table fills with half-open TCP sessions from many spoofed addresses. Which attack is this?",
+    "o": [
+     "TCP SYN flood",
+     "TCP reset attack",
+     "Session hijacking",
+     "Smurf attack"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "A reset attack tears down existing sessions.",
+     "Hijacking takes over an established session.",
+     "Smurf uses ICMP echo to broadcast addresses."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 34,
+   "label": "34",
+   "title": "ICMP mask reply",
+   "topic": "Network protocols",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "ICMP mask reply.",
+   "option_numbers": null,
+   "answers": [
+    "ICMP mask reply"
+   ],
+   "matching": null,
+   "explanation": "ICMP address mask request/reply (types 17/18, now deprecated) can reveal a network's subnet mask, helping an attacker map the network. Cisco's curriculum lists it among ICMP messages abused for reconnaissance; modern systems usually don't answer it.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Advanced",
+   "sources": [
+    "RFC 792 (ICMP)",
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "verified-with-caveat",
+    "note": "Consistent with Cisco's CyberOps terminology. Address mask messages are obsolete in practice (RFC 6918 formally deprecated them), so real-world relevance is low."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which ICMP message type can an attacker use to learn a network's subnet mask during reconnaissance?",
+    "o": [
+     "ICMP address mask reply",
+     "ICMP echo reply",
+     "ICMP time exceeded",
+     "ICMP redirect"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Echo replies show a host is up, not the mask.",
+     "Time exceeded reveals hops (traceroute), not masks.",
+     "Redirects alter routing; they don't reveal masks."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 35,
+   "label": "35",
+   "title": "SEO poisoning",
+   "topic": "Malware and attack vectors",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "SEO poisoning — increases traffic to malicious websites.",
+   "option_numbers": null,
+   "answers": [
+    "SEO poisoning"
+   ],
+   "matching": null,
+   "explanation": "SEO poisoning manipulates search engine rankings so malicious sites appear at the top of results for popular searches, driving victims to malware or phishing pages.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "MITRE ATT&CK"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Attackers manipulate search rankings so a malicious site appears first for trending searches. What is this called?",
+    "o": [
+     "SEO poisoning",
+     "Pharming",
+     "Typosquatting",
+     "Spear phishing"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Pharming redirects users via DNS or hosts-file manipulation.",
+     "Typosquatting registers misspelled domains.",
+     "Spear phishing targets individuals with tailored messages."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 36,
+   "label": "36",
+   "title": "ARP cache poisoning",
+   "topic": "DNS, DHCP and ARP",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "ARP cache poisoning.",
+   "option_numbers": null,
+   "answers": [
+    "ARP cache poisoning"
+   ],
+   "matching": null,
+   "explanation": "An attacker sends forged ARP replies so victims map another host's IP (often the gateway) to the attacker's MAC, enabling man-in-the-middle interception. Mitigation: Dynamic ARP Inspection with DHCP snooping.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 826 (ARP)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "An attacker sends unsolicited ARP replies so hosts send gateway-bound traffic to the attacker's MAC. Which attack is this?",
+    "o": [
+     "ARP cache poisoning",
+     "MAC flooding",
+     "DNS spoofing",
+     "DHCP starvation"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "MAC flooding overflows the switch CAM table.",
+     "DNS spoofing forges name resolution answers.",
+     "DHCP starvation exhausts the address pool."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 37,
+   "label": "37",
+   "title": "Identification and authentication policy",
+   "topic": "Access control and authentication",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Identification and authentication policy.",
+   "option_numbers": null,
+   "answers": [
+    "Identification and authentication policy"
+   ],
+   "matching": null,
+   "explanation": "A company security policy component that specifies who may access network resources and how they are verified (account requirements, authentication methods, password rules).",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "verified-with-caveat",
+    "note": "Matches NetAcad's list of security policy components; the specific question isn't recorded."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which security policy component specifies the authorized persons who can access network resources and how their identity is verified?",
+    "o": [
+     "Identification and authentication policy",
+     "Acceptable use policy",
+     "Incident handling procedures",
+     "Remote access policy"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "The AUP defines acceptable behavior.",
+     "Incident procedures define response steps.",
+     "A remote access policy covers how remote users connect."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 38,
+   "label": "38",
+   "title": "Exploit, risk, vulnerability, threat",
+   "topic": "Risk management",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Exploit → mechanism used to compromise an asset; risk → likelihood of undesirable consequences; vulnerability → system weakness; threat → potential danger.",
+   "option_numbers": null,
+   "answers": [
+    "Exploit → mechanism to compromise an asset",
+    "Risk → likelihood of undesirable consequences",
+    "Vulnerability → weakness in a system",
+    "Threat → potential danger to an asset"
+   ],
+   "matching": [
+    {
+     "l": "Exploit",
+     "r": "Mechanism used to compromise an asset"
+    },
+    {
+     "l": "Risk",
+     "r": "Likelihood of undesirable consequences"
+    },
+    {
+     "l": "Vulnerability",
+     "r": "Weakness in a system or design"
+    },
+    {
+     "l": "Threat",
+     "r": "Potential danger to an asset"
+    }
+   ],
+   "explanation": "A threat (potential danger) exploits a vulnerability (weakness) using an exploit (mechanism) to harm an asset; risk is the likelihood and impact of that happening.",
+   "why_others": "N/A (matching).",
+   "difficulty": "Foundational",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each term to its definition.",
+    "pairs": [
+     {
+      "l": "Exploit",
+      "r": "Mechanism used to compromise an asset"
+     },
+     {
+      "l": "Risk",
+      "r": "Likelihood of undesirable consequences"
+     },
+     {
+      "l": "Vulnerability",
+      "r": "Weakness in a system or design"
+     },
+     {
+      "l": "Threat",
+      "r": "Potential danger to an asset"
+     }
+    ],
+    "decoys": []
+   },
+   "third_party": null
+  },
+  {
+   "n": 39,
+   "label": "39",
+   "title": "Data integrity",
+   "topic": "Cryptography and digital signatures",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Data integrity.",
+   "option_numbers": null,
+   "answers": [
+    "Data integrity"
+   ],
+   "matching": null,
+   "explanation": "Integrity means data hasn't been altered in an unauthorized or undetected way; hashes, HMACs, and digital signatures provide it.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Concept only; the specific question isn't recorded."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": null,
+   "third_party": null
+  },
+  {
+   "n": 40,
+   "label": "40",
+   "title": "TACACS+",
+   "topic": "Access control and authentication",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "TACACS+: separate authentication and authorization; encrypts communications.",
+   "option_numbers": null,
+   "answers": [
+    "Separates authentication and authorization",
+    "Encrypts all communication (entire payload)"
+   ],
+   "matching": null,
+   "explanation": "TACACS+ (TCP 49) encrypts the entire body of each packet and separates authentication, authorization, and accounting, which enables per-command authorization for device administration.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 8907 (TACACS+)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [
+    7,
+    9
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO are features of TACACS+? (Choose two.)",
+    "o": [
+     "Separates authentication and authorization",
+     "Encrypts the entire packet body",
+     "Uses UDP ports 1812/1813",
+     "Encrypts only the password",
+     "Is defined only for wireless networks"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Those are RADIUS ports.",
+     "That's RADIUS.",
+     "TACACS+ is used for device administration on any network."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 41,
+   "label": "41",
+   "title": "Digital signature algorithms",
+   "topic": "Cryptography and digital signatures",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "ECDSA, RSA and DSA — digital signature algorithms.",
+   "option_numbers": null,
+   "answers": [
+    "ECDSA",
+    "RSA",
+    "DSA"
+   ],
+   "matching": null,
+   "explanation": "RSA, DSA, and ECDSA are digital signature algorithms; RSA can also encrypt. They sign a hash of the message with a private key.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "NIST FIPS 186-5 (Digital Signature Standard, 2023)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "verified-with-caveat",
+    "note": "Correct for the exam. Since FIPS 186-5 (2023), NIST no longer approves DSA for generating new signatures (verification of old ones only) and added EdDSA. Use RSA, ECDSA, or EdDSA in practice."
+   },
+   "needs_recovery": false,
+   "discrepancy": "Currency, not conflict: the exam lists DSA as a current signature algorithm, but NIST FIPS 186-5 (2023) withdrew approval of DSA for new signatures.",
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which THREE algorithms are used to create digital signatures? (Choose three.)",
+    "o": [
+     "ECDSA",
+     "RSA",
+     "DSA",
+     "AES",
+     "SHA-256",
+     "3DES"
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Correct (legacy; NIST now disallows it for new signatures).",
+     "AES is a symmetric cipher.",
+     "SHA-256 is a hash used within signatures, not a signature algorithm.",
+     "3DES is a deprecated symmetric cipher."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 42,
+   "label": "42",
+   "title": "Protocol abuse (matching)",
+   "topic": "Network protocols",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Syslog → uses UDP port 514 for logging messages; NTP → hierarchical authoritative time sources; DNS → data exfiltration disguised as normal queries; ICMP → network and host discovery.",
+   "option_numbers": null,
+   "answers": [
+    "Syslog → UDP 514 logging",
+    "NTP → hierarchy of authoritative time sources",
+    "DNS → exfiltration disguised as normal queries",
+    "ICMP → network and host discovery"
+   ],
+   "matching": [
+    {
+     "l": "Syslog",
+     "r": "Uses UDP port 514 for logging messages"
+    },
+    {
+     "l": "NTP",
+     "r": "Uses a hierarchy of authoritative time sources"
+    },
+    {
+     "l": "DNS",
+     "r": "Data exfiltration disguised as normal queries"
+    },
+    {
+     "l": "ICMP",
+     "r": "Network and host discovery"
+    }
+   ],
+   "explanation": "Each protocol's security relevance: syslog centralizes logs (UDP 514, spoofable), NTP's stratum hierarchy keeps timestamps correlatable, DNS can be abused for tunneling/exfiltration, and ICMP supports reconnaissance (ping sweeps).",
+   "why_others": "N/A (matching).",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 5424 (Syslog)",
+    "RFC 5905 (NTP)",
+    "RFC 1035 (DNS)",
+    "RFC 792 (ICMP)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [
+    5
+   ],
+   "practice": {
+    "type": "match",
+    "s": "Match each protocol to its security-relevant description.",
+    "pairs": [
+     {
+      "l": "Syslog",
+      "r": "Uses UDP port 514 for logging messages"
+     },
+     {
+      "l": "NTP",
+      "r": "Uses a hierarchy of authoritative time sources"
+     },
+     {
+      "l": "DNS",
+      "r": "Can hide data exfiltration in ordinary-looking queries"
+     },
+     {
+      "l": "ICMP",
+      "r": "Used for network and host discovery"
+     }
+    ],
+    "decoys": [
+     "Encrypts web sessions on port 443"
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 43,
+   "label": "43",
+   "title": "HTTPS port",
+   "topic": "Network protocols",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "HTTPS → port 443.",
+   "option_numbers": null,
+   "answers": [
+    "TCP 443"
+   ],
+   "matching": null,
+   "explanation": "HTTPS (HTTP over TLS) uses TCP 443; HTTP/3 uses QUIC over UDP 443.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which port does HTTPS use by default?",
+    "o": [
+     "443",
+     "80",
+     "22",
+     "8080"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "80 is HTTP.",
+     "22 is SSH.",
+     "8080 is a common alternate HTTP port."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 44,
+   "label": "44",
+   "title": "Probabilistic analysis",
+   "topic": "Network security monitoring",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Probabilistic security analysis: random variables create uncertainty about event outcomes; analyzing applications designed to circumvent firewalls.",
+   "option_numbers": null,
+   "answers": [
+    "Random variables make it difficult to know the outcome of any given event with certainty",
+    "Analyzing applications designed to circumvent firewalls"
+   ],
+   "matching": null,
+   "explanation": "Cisco contrasts deterministic analysis (each step of an exploit is known and checked) with probabilistic analysis (statistical techniques estimate the likelihood that an event is malicious, because random variables such as dynamic ports make certainty impossible). Cisco's example of probabilistic analysis is detecting applications that evade firewalls by using dynamic ports.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Advanced",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "verified-with-caveat",
+    "note": "Matches Cisco's NetAcad wording. The 'circumvent firewalls' item is a Cisco-specific example rather than a general definition, so learn it as the course phrases it."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements describe probabilistic security analysis? (Choose two.)",
+    "o": [
+     "Random variables make it difficult to know the outcome of an event with certainty.",
+     "It is used to analyze applications that evade firewalls with dynamic ports.",
+     "Every step of an attack must be known for detection to succeed.",
+     "It relies only on exact signature matches.",
+     "It produces no false positives."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct (Cisco's example).",
+     "That describes deterministic analysis.",
+     "That's signature-based detection.",
+     "Statistical methods always carry some false positives."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 45,
+   "label": "45",
+   "title": "ICMP threats",
+   "topic": "Network protocols",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "ICMP security threats: collecting information about a network; providing a conduit for DoS attacks.",
+   "option_numbers": null,
+   "answers": [
+    "Information gathering/reconnaissance about a network",
+    "A conduit for DoS attacks"
+   ],
+   "matching": null,
+   "explanation": "ICMP enables reconnaissance (ping sweeps, traceroute, mask replies) and DoS (ping floods, Smurf amplification), and can carry covert tunnels. That's why ICMP is filtered selectively rather than blocked wholesale.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 792 (ICMP)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [
+    34,
+    47
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO security threats does ICMP present? (Choose two.)",
+    "o": [
+     "Gathering information about a network",
+     "Serving as a conduit for DoS attacks",
+     "Encrypting malware traffic",
+     "Assigning rogue IP addresses",
+     "Cracking password hashes"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "ICMP doesn't encrypt.",
+     "That's rogue DHCP.",
+     "ICMP has nothing to do with hash cracking."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 46,
+   "label": "46",
+   "title": "PII examples",
+   "topic": "Risk management",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Personally identifiable information: vehicle identification number; Facebook photographs.",
+   "option_numbers": null,
+   "answers": [
+    "Vehicle identification number (VIN)",
+    "Facebook photographs"
+   ],
+   "matching": null,
+   "explanation": "PII is any information that can identify a specific person, alone or combined with other data (NIST SP 800-122). Photos of a person identify them directly; a VIN links to a registered owner through vehicle records.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "NIST SP 800-122 (PII)",
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "verified-with-caveat",
+    "note": "Matches Cisco's course answer. Whether a VIN is PII depends on context (it's linkable to an owner, so many privacy frameworks treat it as PII)."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO items are examples of personally identifiable information? (Choose two.)",
+    "o": [
+     "A vehicle identification number linked to a registered owner",
+     "Photos of a person posted on social media",
+     "A company's public stock ticker",
+     "The default gateway address of a LAN",
+     "An anonymized, aggregated sales total"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Identifies a company, not a person.",
+     "Network configuration, not personal data.",
+     "Aggregated and anonymized data can't identify a person."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 47,
+   "label": "47",
+   "title": "Smurf attack",
+   "topic": "Malware and attack vectors",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Smurf attack: reflection; amplification.",
+   "option_numbers": null,
+   "answers": [
+    "Reflection",
+    "Amplification"
+   ],
+   "matching": null,
+   "explanation": "A Smurf attack sends ICMP echo requests with the victim's spoofed source address to a network's broadcast address; every host replies to the victim (reflection), multiplying traffic (amplification). Modern routers block directed broadcasts by default.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "RFC 792 (ICMP)",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO techniques does a Smurf attack use? (Choose two.)",
+    "o": [
+     "Reflection",
+     "Amplification",
+     "SQL injection",
+     "ARP poisoning",
+     "Privilege escalation"
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Web attack.",
+     "Layer 2 MITM.",
+     "Post-compromise technique."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 48,
+   "label": "48",
+   "title": "Five nines",
+   "topic": "Risk management",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "99.999% uptime → approximately 5 minutes of downtime per year.",
+   "option_numbers": null,
+   "answers": [
+    "About 5 minutes per year"
+   ],
+   "matching": null,
+   "explanation": "0.001% of a year: 525,600 min × 0.00001 ≈ 5.26 minutes of downtime per year.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "A system with 99.999% availability may be down for roughly how long per year?",
+    "o": [
+     "About 5 minutes",
+     "About 53 minutes",
+     "About 8.8 hours",
+     "About 3.7 days"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct (≈5.26 min).",
+     "That's 99.99%.",
+     "That's 99.9%.",
+     "That's 99%."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 49,
+   "label": "49",
+   "title": "Domain shadowing sequence",
+   "topic": "Malware and attack vectors",
+   "format": "order",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Step 1 website compromised; step 2 HTTP 302 cushioning; step 3 domain shadowing; step 4 exploit-kit landing page created; step 5 malware spread through its payload.",
+   "option_numbers": null,
+   "answers": [
+    "1 Website compromised",
+    "2 HTTP 302 cushioning",
+    "3 Domain shadowing",
+    "4 Exploit-kit landing page",
+    "5 Malware spread via payload"
+   ],
+   "matching": [
+    {
+     "l": "Website is compromised",
+     "r": "Step 1"
+    },
+    {
+     "l": "HTTP 302 cushioning is used",
+     "r": "Step 2"
+    },
+    {
+     "l": "Domain shadowing is used",
+     "r": "Step 3"
+    },
+    {
+     "l": "Exploit-kit landing page is created",
+     "r": "Step 4"
+    },
+    {
+     "l": "Malware is spread through its payload",
+     "r": "Step 5"
+    }
+   ],
+   "explanation": "This sequence comes from Cisco Talos research on exploit kits such as Angler: a legitimate site is compromised, HTTP 302 redirects ('cushioning') chain the victim through hops, attackers use subdomains of hijacked legitimate domains (domain shadowing) to host the exploit-kit landing page, which then delivers the payload.",
+   "why_others": "N/A (ordering).",
+   "difficulty": "Advanced",
+   "sources": [
+    "Cisco Talos",
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Put the exploit-kit attack steps in order.",
+    "pairs": [
+     {
+      "l": "Website is compromised",
+      "r": "Step 1"
+     },
+     {
+      "l": "HTTP 302 cushioning is used",
+      "r": "Step 2"
+     },
+     {
+      "l": "Domain shadowing is used",
+      "r": "Step 3"
+     },
+     {
+      "l": "Exploit-kit landing page is created",
+      "r": "Step 4"
+     },
+     {
+      "l": "Malware is spread through its payload",
+      "r": "Step 5"
+     }
+    ],
+    "decoys": []
+   },
+   "third_party": null
+  },
+  {
+   "n": 50,
+   "label": "50",
+   "title": "Threat actor",
+   "topic": "Threat intelligence",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "A threat actor attempts to cause harm to an individual or organization.",
+   "option_numbers": null,
+   "answers": [
+    "A threat actor"
+   ],
+   "matching": null,
+   "explanation": "A threat actor is the person or group responsible for an incident or attempting harm: nation-states, criminals, hacktivists, insiders, script kiddies.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "What term describes an individual or group that attempts to cause harm to an organization?",
+    "o": [
+     "Threat actor",
+     "Vulnerability",
+     "Exploit",
+     "Asset"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "A vulnerability is a weakness.",
+     "An exploit is the mechanism.",
+     "An asset is what's being protected."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 51,
+   "label": "51",
+   "title": "ARP request and reply (repeat)",
+   "topic": "DNS, DHCP and ARP",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "ARP: a host generates an ARP broadcast when it knows the destination IP but not the MAC address; a device with the requested destination IPv4 address responds with an ARP reply.",
+   "option_numbers": null,
+   "answers": [
+    "Host sends an ARP broadcast when it knows the destination IP but not the MAC",
+    "Device with the requested IPv4 address responds with an ARP reply"
+   ],
+   "matching": null,
+   "explanation": "Same content as Q17 (see there).",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Foundational",
+   "sources": [
+    "RFC 826 (ARP)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": "Duplicate of Q17's recorded answer.",
+   "related": [
+    2,
+    17
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO statements describe ARP operation? (Choose two.)",
+    "o": [
+     "A host broadcasts an ARP request when it knows the destination IPv4 address but not the MAC address.",
+     "The device with the requested IPv4 address sends an ARP reply.",
+     "ARP requests are sent to the DNS server.",
+     "Routers forward ARP broadcasts between subnets.",
+     "ARP replies always go to the broadcast address."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "ARP has no relationship to DNS.",
+     "Routers don't forward broadcasts.",
+     "ARP replies are unicast to the requester."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 52,
+   "label": "52",
+   "title": "Cisco Talos rule sets",
+   "topic": "Threat intelligence",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Cisco Talos maintains rule sets for: Snort; ClamAV; SpamCop.",
+   "option_numbers": null,
+   "answers": [
+    "Snort",
+    "ClamAV",
+    "SpamCop"
+   ],
+   "matching": null,
+   "explanation": "Cisco Talos maintains the Snort IDS/IPS rule sets, the ClamAV open-source antivirus signatures, and the SpamCop spam-reporting/blocklist service.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "Cisco Talos",
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Cisco Talos maintains security rule sets for which THREE open-source or community tools? (Choose three.)",
+    "o": [
+     "Snort",
+     "ClamAV",
+     "SpamCop",
+     "Nmap",
+     "Wireshark",
+     "Metasploit"
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Correct.",
+     "Nmap is maintained by the Nmap Project.",
+     "Wireshark is maintained by the Wireshark Foundation.",
+     "Metasploit is maintained by Rapid7."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 53,
+   "label": "53",
+   "title": "Threat Intelligence Platform",
+   "topic": "Threat intelligence",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "TIP: aggregates threat intelligence data in one place; presents it in a comprehensive and usable format.",
+   "option_numbers": null,
+   "answers": [
+    "Centralizes/aggregates threat intelligence data",
+    "Presents it in a comprehensive, usable format"
+   ],
+   "matching": null,
+   "explanation": "A Threat Intelligence Platform collects feeds from many sources (commercial, open-source, ISACs), normalizes and deduplicates them, and presents usable intelligence for SIEM, SOAR, and analysts.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which TWO describe a Threat Intelligence Platform? (Choose two.)",
+    "o": [
+     "It aggregates threat data from many sources in one place.",
+     "It presents threat intelligence in a comprehensive, usable format.",
+     "It replaces the need for a firewall.",
+     "It only stores packet captures.",
+     "It is a type of malware."
+    ],
+    "a": [
+     0,
+     1
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "A TIP informs controls; it doesn't replace them.",
+     "That's a capture appliance.",
+     "No."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 54,
+   "label": "54",
+   "title": "NIST CSF: Protect",
+   "topic": "NIST frameworks",
+   "format": "single",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "NIST Cybersecurity Framework → Protect.",
+   "option_numbers": null,
+   "answers": [
+    "Protect"
+   ],
+   "matching": null,
+   "explanation": "Protect covers safeguards that ensure delivery of critical services: identity and access management, awareness training, data security, platform security, technology resilience. CSF 2.0 Functions: Govern, Identify, Protect, Detect, Respond, Recover.",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "NIST Cybersecurity Framework 2.0"
+   ],
+   "confidence": "medium",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "cannot-verify",
+    "note": "The Function name is recorded but not the activity it answered. Note: the course used CSF 1.1 (five Functions); CSF 2.0 (2024) added Govern."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "single",
+    "s": "Which NIST CSF Function covers safeguards such as access control, awareness training, and data security?",
+    "o": [
+     "Protect",
+     "Identify",
+     "Detect",
+     "Recover"
+    ],
+    "a": [
+     0
+    ],
+    "why": [
+     "Correct.",
+     "Identify covers asset and risk understanding.",
+     "Detect covers monitoring and discovery of events.",
+     "Recover covers restoring capabilities after an incident."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 55,
+   "label": "55",
+   "title": "Linux firewalls (matching)",
+   "topic": "Linux administration",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "nftables → simple VM in the Linux kernel executes rules and inspects packets; TCP Wrappers → rule-based access control and logging by IP and service; iptables → configures access rules via Linux Netfilter modules.",
+   "option_numbers": null,
+   "answers": [
+    "nftables → in-kernel VM executes rules",
+    "TCP Wrappers → IP/service-based access control and logging",
+    "iptables → rules via Netfilter modules"
+   ],
+   "matching": [
+    {
+     "l": "nftables",
+     "r": "Uses a simple virtual machine in the Linux kernel to execute rules and inspect packets"
+    },
+    {
+     "l": "TCP Wrappers",
+     "r": "Rule-based access control and logging based on IP addresses and network services"
+    },
+    {
+     "l": "iptables",
+     "r": "Configures network access rules through Linux Netfilter modules"
+    }
+   ],
+   "explanation": "iptables configures Netfilter tables; nftables (its successor) compiles rules to bytecode run by a small in-kernel virtual machine; TCP Wrappers (hosts.allow/hosts.deny) controls access to services by client address. TCP Wrappers is deprecated and removed from many current distributions.",
+   "why_others": "N/A (matching).",
+   "difficulty": "Intermediate",
+   "sources": [
+    "netfilter.org (nftables/iptables) documentation",
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "TCP Wrappers is legacy on modern Linux."
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each Linux firewall technology to its description.",
+    "pairs": [
+     {
+      "l": "nftables",
+      "r": "Runs rules in a small virtual machine inside the Linux kernel"
+     },
+     {
+      "l": "TCP Wrappers",
+      "r": "Controls access to services by client IP address, with logging"
+     },
+     {
+      "l": "iptables",
+      "r": "Configures access rules through Netfilter modules"
+     }
+    ],
+    "decoys": [
+     "Mirrors switch ports to a sensor"
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 56,
+   "label": "56",
+   "title": "BYOD policy",
+   "topic": "Risk management",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "BYOD policy objectives: safeguards for compromised personal devices; defined employee access levels; defined rights and activities permitted on the corporate network.",
+   "option_numbers": null,
+   "answers": [
+    "Safeguards if a personal device is compromised",
+    "Defined levels of employee access",
+    "Defined rights and activities permitted on the corporate network"
+   ],
+   "matching": null,
+   "explanation": "A BYOD policy sets who may connect which personal devices, what they may access and do, and what happens if a device is lost or compromised (e.g., selective wipe via MDM).",
+   "why_others": "Original answer choices were not recorded, so the specific distractors can't be explained. Typical wrong answers for this concept are covered in the practice item.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology",
+    "This study guide (textbook chapter noted)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "multi",
+    "s": "Which THREE belong in a BYOD security policy? (Choose three.)",
+    "o": [
+     "Safeguards to apply if a personal device is compromised",
+     "The levels of access employees have",
+     "Rights and activities permitted on the corporate network",
+     "The brand of phone each employee must buy",
+     "Employees' home Wi-Fi passwords",
+     "The CEO's travel schedule"
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Correct.",
+     "Policies set requirements, not brands.",
+     "Collecting personal passwords is inappropriate.",
+     "Irrelevant."
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 57,
+   "label": "57",
+   "title": "Digital signature properties",
+   "topic": "Cryptography and digital signatures",
+   "format": "multi",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Digital signatures: data integrity; source authentication; nonrepudiation.",
+   "option_numbers": null,
+   "answers": [
+    "Data integrity",
+    "Source authentication",
+    "Nonrepudiation"
+   ],
+   "matching": null,
+   "explanation": "Signing a hash with a private key proves the data is unchanged (integrity), that it came from the key holder (authentication), and the signer cannot credibly deny it (nonrepudiation), because only they hold the private key.",
+   "why_others": "HMAC distinction: an HMAC uses a shared secret key. It provides integrity and authenticity between the parties sharing the key, but NOT nonrepudiation, because either party could have produced it.",
+   "difficulty": "Intermediate",
+   "sources": [
+    "NIST FIPS 186-5 (Digital Signature Standard, 2023)",
+    "NIST FIPS 198-1 (HMAC)"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "verified-with-caveat",
+    "note": "Per your note, the original exam option mentioned 'nonrepudiation using HMAC'. HMAC can't provide nonrepudiation; only asymmetric digital signatures can. The study guide teaches the correct distinction."
+   },
+   "needs_recovery": false,
+   "discrepancy": "Exam option wording ('nonrepudiation using HMAC') conflicts with cryptographic fact (FIPS 198-1: HMAC is a shared-key MAC). The recorded answer is kept; the explanation corrects the terminology.",
+   "related": [
+    8,
+    41
+   ],
+   "practice": {
+    "type": "multi",
+    "s": "Which THREE properties does a digital signature provide? (Choose three.)",
+    "o": [
+     "Data integrity",
+     "Source authentication",
+     "Nonrepudiation",
+     "Confidentiality",
+     "Availability",
+     "Nonrepudiation using a shared HMAC key"
+    ],
+    "a": [
+     0,
+     1,
+     2
+    ],
+    "why": [
+     "Correct.",
+     "Correct.",
+     "Correct: only the signer holds the private key.",
+     "Signatures don't encrypt the content.",
+     "Unrelated.",
+     "HMAC keys are shared, so either party could create the MAC: no nonrepudiation."
+    ]
+   },
+   "third_party": {
+    "status": "resolved",
+    "source": "itexamanswers.net — CyberOps Associate 1.0 Course Final Exam Answers (unofficial third-party)",
+    "retrieved": "2026-12-10",
+    "question_summary": "Which three services do digital signatures provide?",
+    "reference_answer": [
+     "Nonrepudiation",
+     "Guarantees data has not changed in transit",
+     "Authenticates the source"
+    ],
+    "note": "The reference's nonrepudiation option is worded 'using HMAC functions', matching your note. The answer is right; the HMAC wording is technically wrong (see explanation)."
+   }
+  },
+  {
+   "n": 58,
+   "label": "58",
+   "title": "Task Manager tabs (matching)",
+   "topic": "Windows administration",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "Details → process affinity; Performance → CPU, memory, network and disk utilization; Startup → disable programs that run during startup; Services → start, stop or restart services.",
+   "option_numbers": null,
+   "answers": [
+    "Details → set process affinity",
+    "Performance → CPU/memory/network/disk utilization",
+    "Startup → disable startup programs",
+    "Services → start, stop, restart services"
+   ],
+   "matching": [
+    {
+     "l": "Details",
+     "r": "Set process affinity"
+    },
+    {
+     "l": "Performance",
+     "r": "View CPU, memory, network and disk utilization"
+    },
+    {
+     "l": "Startup",
+     "r": "Disable programs that run at startup"
+    },
+    {
+     "l": "Services",
+     "r": "Start, stop or restart services"
+    }
+   ],
+   "explanation": "Windows 10 Task Manager tabs: Details (per-process info, set affinity and priority), Performance (resource graphs), Startup (enable/disable autostart programs, a persistence check), Services (control services).",
+   "why_others": "N/A (matching).",
+   "difficulty": "Foundational",
+   "sources": [
+    "Microsoft Learn: Task Manager"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": ""
+   },
+   "needs_recovery": false,
+   "discrepancy": null,
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each Windows 10 Task Manager tab to its function.",
+    "pairs": [
+     {
+      "l": "Details",
+      "r": "Set a process's CPU affinity"
+     },
+     {
+      "l": "Performance",
+      "r": "View CPU, memory, network and disk utilization"
+     },
+     {
+      "l": "Startup",
+      "r": "Disable programs that run at startup"
+     },
+     {
+      "l": "Services",
+      "r": "Start, stop or restart services"
+     }
+    ],
+    "decoys": [
+     "Edit Group Policy objects"
+    ]
+   },
+   "third_party": null
+  },
+  {
+   "n": 59,
+   "label": "59–60",
+   "title": "Attack tools (matching)",
+   "topic": "Malware and attack vectors",
+   "format": "match",
+   "original": {
+    "stem": null,
+    "choices": null,
+    "complete": false
+   },
+   "recorded": "RainbowCrack → password cracking using rainbow tables; Yersinia → packet crafting and network protocol testing; Nmap → network scanning and open-port discovery.",
+   "option_numbers": null,
+   "answers": [
+    "RainbowCrack → rainbow-table password cracking",
+    "Yersinia → packet crafting / protocol attacks",
+    "Nmap → network scanning and open-port discovery"
+   ],
+   "matching": [
+    {
+     "l": "RainbowCrack",
+     "r": "Password cracking using rainbow tables"
+    },
+    {
+     "l": "Yersinia",
+     "r": "Packet crafting and network protocol testing"
+    },
+    {
+     "l": "Nmap",
+     "r": "Network scanning and open-port discovery"
+    }
+   ],
+   "explanation": "RainbowCrack cracks hashes with precomputed rainbow tables (defeated by salting). Yersinia crafts Layer 2 protocol attacks (STP, CDP, DHCP, VTP, DTP). Nmap discovers hosts, ports, services, and OS versions.",
+   "why_others": "N/A (matching).",
+   "difficulty": "Intermediate",
+   "sources": [
+    "MITRE ATT&CK",
+    "Cisco NetAcad CyberOps Associate 1.0 curriculum terminology"
+   ],
+   "confidence": "high",
+   "answer_source": "previously-recorded",
+   "verification": {
+    "status": "concept-verified",
+    "note": "Recorded as 'Questions 59–60' together. It's unclear whether this is one two-part item or two questions; it's stored once here."
+   },
+   "needs_recovery": false,
+   "discrepancy": "Numbering: two question numbers (59 and 60) share one recorded answer. Source material is needed to tell whether Q60 was a separate question.",
+   "related": [],
+   "practice": {
+    "type": "match",
+    "s": "Match each tool to what attackers (and testers) use it for.",
+    "pairs": [
+     {
+      "l": "RainbowCrack",
+      "r": "Cracking password hashes with rainbow tables"
+     },
+     {
+      "l": "Yersinia",
+      "r": "Crafting packets to attack network protocols"
+     },
+     {
+      "l": "Nmap",
+      "r": "Scanning for hosts and open ports"
+     }
+    ],
+    "decoys": [
+     "Capturing traffic into PCAP files"
+    ]
+   },
+   "third_party": null
+  }
+ ]
+}
